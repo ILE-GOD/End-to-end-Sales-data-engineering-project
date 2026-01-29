@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_sales
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: category
+        tests:
+          - accepted_values:
+              values: ["Electronics", "Home Appliances"]
+
+  - name: fct_sales
+    columns:
+      - name: order_id
+        tests:
+          - unique
+
+      - name: total_amount
+        tests:
+          - not_null
+
+  - name: agg_sales_summary
+    columns:
+      - name: country
+        tests:
+          - not_null
+
+      - name: category
+        tests:
+          - not_null
